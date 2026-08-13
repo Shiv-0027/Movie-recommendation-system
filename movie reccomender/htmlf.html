@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CINEnext — Login / Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#ff2c2c; /* CINEnext red */
+      --bg:#0b1020;
+      --card:#0f1724;
+      --muted:#1d1e1f;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,44,44,0.06), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(0,120,255,0.03), transparent),
+                  url('https://images.unsplash.com/photo-1517604931442-7f6f2d36f1d4?auto=format&fit=crop&w=2000&q=60') center/cover no-repeat;
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#e6eef7;
+    }
+
+    /* Card layout */
+    .auth-wrap{width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.35));backdrop-filter: blur(8px);border-radius:16px;box-shadow: 0 12px 40px rgba(2,6,23,0.7);overflow:hidden;display:grid;grid-template-columns:1fr 420px;}
+
+    /* Left cinematic panel */
+    .brand-pane{padding:48px;display:flex;flex-direction:column;gap:18px;justify-content:center;background:linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));}
+    .logo{display:flex;align-items:center;gap:14px}
+    .logo .mark{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff8a5b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:white;box-shadow:0 8px 30px rgba(255,44,44,0.18)}
+    h1{font-size:34px;margin:0;letter-spacing:-0.4px}
+    p.lead{color:var(--muted);max-width:42ch;margin-top:6px;font-size:15px}
+
+    .features{margin-top:22px;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);margin-top:6px}
+    .feature .txt{font-size:14px;color:var(--muted)}
+
+    /* Right form panel */
+    .form-pane{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;flex-direction:column;gap:14px}
+    .tabs{display:flex;gap:6px;background:var(--glass);padding:6px;border-radius:12px;width:max-content}
+    .tab{padding:8px 18px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--muted);transition:all .22s}
+    .tab.active{background:linear-gradient(90deg,var(--accent),#ff8a5b);color:white;box-shadow:0 6px 18px rgba(255,44,44,0.14)}
+
+    form{margin-top:12px;display:flex;flex-direction:column;gap:12px;}
+    label{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+    input[type=text],input[type=email],input[type=password]{padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px;outline:none;transition:box-shadow .18s,transform .12s}
+    input:focus{box-shadow:0 6px 18px rgba(2,6,23,0.6);transform:translateY(-2px)}
+
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+
+    .submit{margin-top:6px;padding:12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer;font-size:16px;box-shadow:0 10px 28px rgba(255,44,44,0.12);transition:transform .12s}
+    .submit:hover{transform:translateY(-3px)}
+
+    .muted-line{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+
+    .socials{display:flex;gap:8px;justify-content:center;margin-top:6px}
+    .social{flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);text-align:center;font-weight:600;cursor:pointer}
+
+    /* small helpers */
+    .link{color:var(--accent);text-decoration:none;font-weight:600}
+
+    /* Animations */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .auth-wrap{grid-template-columns:1fr;}
+      .brand-pane{padding:28px;order:2}
+      .form-pane{order:1}
+    }
+
+    @media (max-width:420px){
+      body{padding:16px}
+      h1{font-size:26px}
+      .logo .mark{width:54px;height:54px;font-size:22px}
+    }
+
+    /* tiny validation styles */
+    .error{border-color:#ff8a8a}
+    .error-txt{color:#ffb3b3;font-size:13px}
+
+  </style>
+</head>
+<body>
+  <main class="auth-wrap fade-in" role="main">
+
+    <!-- Left: branding / benefits -->
+    <section class="brand-pane">
+      <div class="logo">
+        <div class="mark">CN</div>
+        <div>
+          <h1>CINEnext</h1>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Next‑gen movie recommendations — built for cinephiles</div>
+        </div>
+      </div>
+
+      <p class="lead">Discover films you’ll love. CINEnext learns from your tastes and matches you with hidden gems and crowd favorites.</p>
+
+      <div class="features">
+        <div class="feature"><div class="dot"></div><div class="txt">Personalized playlists & watchlists</div></div>
+        <div class="feature"><div class="dot"></div><div class="txt">Smart recommendations powered by usage</div></div>
+        <div class="feature"><div class="dot"></div><div class="txt">Save favorites & rate films</div></div>
+        <div class="feature"><div class="dot"></div><div class="txt">Fast, minimal & privacy‑friendly</div></div>
+      </div>
+
+      <div style="margin-top:auto;font-size:13px;color:var(--muted)">Already a member? Click <a class="link" id="switch-to-login">Login</a></div>
+    </section>
+
+    <!-- Right: login / sign-up -->
+    <section class="form-pane">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column">
+          <div style="font-size:13px;color:var(--muted)">Welcome back to</div>
+          <div style="font-weight:700;font-size:18px">CINEnext Account</div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Auth tabs">
+          <div class="tab active" id="tab-login" role="tab" aria-selected="true">Login</div>
+          <div class="tab" id="tab-signup" role="tab" aria-selected="false">Sign Up</div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="fade-in" autocomplete="on" action="/login" method="POST">
+        <label>Email
+          <input type="email" id="login-email" placeholder="you@domain.com" required>
+        </label>
+
+        <label>Password
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="password" id="login-password" placeholder="Your password" required style="flex:1">
+            <button type="button" id="toggle-login-pass" aria-label="show password" style="background:none;border:none;color:var(--muted);cursor:pointer;font-weight:700">Show</button>
+          </div>
+        </label>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label style="font-size:13px;color:var(--muted);"><input type="checkbox" id="remember"> Remember me</label>
+          <a href="#" class="link">Forgot?</a>
+        </div>
+
+        <a href="app.py"><button class="submit" type="submit">Login</button></a>
+
+        <div class="muted-line">or continue with</div>
+        <div class="socials"><div class="social">Google</div><div class="social">Apple</div></div>
+
+        <div class="muted-line">Don't have an account? <a class="link" id="to-signup-bottom">Create account</a></div>
+      </form>
+
+      <!-- Sign Up Form (hidden by default) -->
+      <form id="form-signup" class="fade-in" style="display:none" autocomplete="on">
+        <div class="row">
+          <div class="col">
+            <label>First name
+              <input type="text" id="first-name" placeholder="First" required>
+            </label>
+          </div>
+          <div class="col">
+            <label>Last name
+              <input type="text" id="last-name" placeholder="Last" required>
+            </label>
+          </div>
+        </div>
+
+        <label>Email
+          <input type="email" id="signup-email" placeholder="you@domain.com" required>
+        </label>
+
+        <label>Password
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="password" id="signup-password" placeholder="Create a password" required style="flex:1">
+            <button type="button" id="toggle-signup-pass" aria-label="show password" style="background:none;border:none;color:var(--muted);cursor:pointer;font-weight:700">Show</button>
+          </div>
+        </label>
+
+        <label style="font-size:13px;color:var(--muted)">I agree to the <a href="#" class="link">Terms and Privacy</a></label>
+
+        <button class="submit" type="submit">Create account</button>
+
+        <div class="muted-line">Already have an account? <a class="link" id="to-login-bottom">Login</a></div>
+      </form>
+
+    </section>
+  </main>
+
+  <script>
+    // Tab & form toggles
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const formLogin = document.getElementById('form-login');
+    const formSignup = document.getElementById('form-signup');
+    const switchToLogin = document.getElementById('switch-to-login');
+    const toSignupBottom = document.getElementById('to-signup-bottom');
+    const toLoginBottom = document.getElementById('to-login-bottom');
+
+    function showLogin(){
+      tabLogin.classList.add('active');tabSignup.classList.remove('active');
+      formSignup.style.display='none';formLogin.style.display='block';
+    }
+    function showSignup(){
+      tabSignup.classList.add('active');tabLogin.classList.remove('active');
+      formLogin.style.display='none';formSignup.style.display='block';
+    }
+
+    tabLogin.addEventListener('click',showLogin);
+    tabSignup.addEventListener('click',showSignup);
+    switchToLogin.addEventListener('click',showLogin);
+    toSignupBottom.addEventListener('click',showSignup);
+    toLoginBottom.addEventListener('click',showLogin);
+
+    // Password toggles
+    function togglePass(btnId, inputId){
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      btn.addEventListener('click',()=>{
+        const isPwd = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPwd ? 'text' : 'password');
+        btn.textContent = isPwd ? 'Hide' : 'Show';
+      });
+    }
+    togglePass('toggle-login-pass','login-password');
+    togglePass('toggle-signup-pass','signup-password');
+
+    // Minimal client-side validation & fake submit handlers (replace with real backend calls)
+    formLogin.addEventListener('submit',async (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('login-email');
+      const pass = document.getElementById('login-password');
+      // simple checks
+      clearErrors([email,pass]);
+      let ok = true;
+      if(!email.value.includes('@')){ markError(email,'Please enter a valid email'); ok=false }
+      if(pass.value.length < 6){ markError(pass,'Password must be at least 6 characters'); ok=false }
+      if(!ok) return;
+      // simulate success (replace this with your API call)
+      alert('Logged in — replace with real authentication call');
+    });
+
+    formSignup.addEventListener('submit',async (e)=>{
+      e.preventDefault();
+      const first = document.getElementById('first-name');
+      const last = document.getElementById('last-name');
+      const email = document.getElementById('signup-email');
+      const pass = document.getElementById('signup-password');
+      clearErrors([first,last,email,pass]);
+      let ok = true;
+      if(first.value.length < 1){ markError(first,'First name required'); ok=false }
+      if(last.value.length < 1){ markError(last,'Last name required'); ok=false }
+      if(!email.value.includes('@')){ markError(email,'Please enter a valid email'); ok=false }
+      if(pass.value.length < 6){ markError(pass,'Password must be at least 6 characters'); ok=false }
+      if(!ok) return;
+      alert('Account created — replace with backend signup call');
+    });
+
+    function markError(el,msg){ el.classList.add('error');
+      const hint = document.createElement('div'); hint.className='error-txt'; hint.textContent=msg; el.parentNode.appendChild(hint);
+    }
+    function clearErrors(els){els.forEach(el=>{el.classList.remove('error');const p=el.parentNode;Array.from(p.querySelectorAll('.error-txt')).forEach(n=>n.remove());})}
+
+    // Accessibility: allow switching via keyboard
+    tabLogin.addEventListener('keydown',e=>{if(e.key==='Enter') showLogin()});
+    tabSignup.addEventListener('keydown',e=>{if(e.key==='Enter') showSignup()});
+
+  </script>
+</body>
+</html>
